@@ -39,6 +39,7 @@ public class FroYoGUI
     private JLabel money;
     private JButton instructionButton;
     private JLabel success;
+    private JLabel fail;
 
     public FroYoGUI()
     { // constructor (where everything happens)
@@ -98,22 +99,35 @@ public class FroYoGUI
 
             backgroundPanel.remove(startButton); // removed start button
 
-            instructionButton = new JButton("<html> NEXT <html>"); // added next button on instructions page
-            instructionButton.setFont(new Font("Georgia", Font.BOLD, 25));
+            instructionButton = new JButton(""); // added next button on instructions page
             instructionButton.setBounds(614, 629, 165, 143);
-            instructionButton.setOpaque(true);
+            instructionButton.setOpaque(false);
             instructionButton.setBorderPainted(false);
-            instructionButton.setForeground(Color.WHITE);
-            instructionButton.setBackground(new Color(203, 130, 143));
 
             backgroundPanel.add(instructionButton);
 
             backgroundPanel.revalidate();
 
-            //instruction();
-
             instructionButton.addActionListener(e2 -> 
-            { // check its working
+            {instruction();});
+            
+    });
+
+        backgroundPanel.add(startButton); // add button
+
+        // various features related to the window
+        window.setContentPane(backgroundPanel);
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        window.setResizable(false);
+        window.setTitle("FroYo Fest");
+
+        window.pack(); 
+        window.setLocationRelativeTo(null);
+        window.setVisible(true);
+    }
+
+    public void instruction()
+    {
             customer = shop.getCustomer(); // we need info abt customer for everything that happens below
             String png = shop.getpng(); // figure out which image we need
             background[0] = new ImageIcon(png).getImage(); // set background to new customer
@@ -218,22 +232,6 @@ public class FroYoGUI
             backgroundPanel.remove(sizeQ);
             });
             });
-
-        });
-            
-    });
-
-        backgroundPanel.add(startButton); // add button
-
-        // various features related to the window
-        window.setContentPane(backgroundPanel);
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.setResizable(false);
-        window.setTitle("FroYo Fest");
-
-        window.pack(); 
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
     }
 
     public void flavor() //asks player to choose flavor
@@ -486,37 +484,61 @@ public class FroYoGUI
         playerOrder.setForeground(Color.WHITE);
         backgroundPanel.add(playerOrder);
 
-        playerOrder = new JLabel("<html> What " + customer.getName() + " ordered: <br> - " + 
+        JLabel customerOrder = new JLabel("<html> What " + customer.getName() + " ordered: <br> - " + 
                                  shop.customerOrder.getCup() + "<br>- " + shop.customerOrder.getFlavor() + 
                                  "<br>- " + shop.customerOrder.getToppings() + 
                                  "<html>", SwingConstants.CENTER);
-        playerOrder.setBounds(425, 200, 300, 200);
-        playerOrder.setFont(new Font("Georgia", Font.BOLD, 20));
-        playerOrder.setOpaque(true);
-        playerOrder.setBackground(new Color(203, 130, 143));
-        playerOrder.setForeground(Color.WHITE);
-        backgroundPanel.add(playerOrder);
+        customerOrder.setBounds(425, 200, 300, 200);
+        customerOrder.setFont(new Font("Georgia", Font.BOLD, 20));
+        customerOrder.setOpaque(true);
+        customerOrder.setBackground(new Color(203, 130, 143));
+        customerOrder.setForeground(Color.WHITE);
+        backgroundPanel.add(customerOrder);
 
-        player.deliverOrder(shop.customerOrder);
-        money.setText("<html> $: " + player.money + " <html>");
+        success = new JLabel("<html> You made 5 dollars! Now you have " + player.money + " dollars! <html>", SwingConstants.CENTER);
+        success.setBounds(145, 450, 550, 100);
+        success.setFont(new Font("Georgia", Font.BOLD, 20));
+        success.setOpaque(true);
+        success.setBackground(new Color(203, 130, 143));
+        success.setForeground(Color.WHITE);
+
+        fail = new JLabel("<html> That's not right...do better next time. <html>", SwingConstants.CENTER);
+        fail.setBounds(145, 450, 550, 100);
+        fail.setFont(new Font("Georgia", Font.BOLD, 20));
+        fail.setOpaque(true);
+        fail.setBackground(new Color(203, 130, 143));
+        fail.setForeground(Color.WHITE);
+        //player.deliverOrder(shop.customerOrder);
         if(player.deliverOrder(shop.customerOrder))
         {
-            player.money += 5;
-            success = new JLabel("<html> You made 5 dollars! Now you have " + player.money + " dollars! <html>", SwingConstants.CENTER);
-            success.setBounds(145, 450, 550, 100);
-            success.setFont(new Font("Georgia", Font.BOLD, 20));
-            success.setOpaque(true);
-            success.setBackground(new Color(203, 130, 143));
-            success.setForeground(Color.WHITE);
             backgroundPanel.add(success);
         }
+        else
+        {
+            backgroundPanel.add(fail);
+        }
+        money.setText("<html> $: " + player.money + " <html>");
 
-        /*JButton instructionButton = new JButton("<html> NEXT <html>");
-        instructionButton.setBounds(614, 629, 165, 143);
-        instructionButton.setOpaque(true);
-        instructionButton.setBorderPainted(true);
-        instructionButton.setBackground(new Color(203, 130, 143));*/
-        backgroundPanel.add(instructionButton);
+        JButton newOrder = new JButton("<html> NEXT <html>");
+        newOrder.setFont(new Font("Georgia", Font.BOLD, 20));
+        newOrder.setBounds(614, 629, 165, 143);
+        newOrder.setOpaque(true);
+        newOrder.setBorderPainted(false);
+        newOrder.setBackground(new Color(203, 130, 143));
+        newOrder.setForeground(Color.WHITE);
+        backgroundPanel.add(newOrder);
+     
+        newOrder.addActionListener(e29 -> 
+        {
+            backgroundPanel.remove(success);
+            backgroundPanel.remove(fail);
+            backgroundPanel.remove(playerOrder);
+            backgroundPanel.remove(newOrder);
+            backgroundPanel.remove(customerOrder);
+            backgroundPanel.remove(orderUp);
+            instruction();
+        });
+
         
         backgroundPanel.revalidate();
         backgroundPanel.repaint();

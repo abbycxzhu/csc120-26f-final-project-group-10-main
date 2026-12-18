@@ -53,6 +53,7 @@ public class Worker {
             customerOrder.getFlavor().equals(madeOrder.getFlavor()) &&
             customerOrder.getToppings().equals(madeOrder.getToppings()))
         {
+            money += 5;
             System.out.println("You made 5 dollars! Now you have " + money + " dollars!");
             return true;
         }
