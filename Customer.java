@@ -47,7 +47,7 @@ public class Customer {
         treatFlavor.setRandom();
         ToppingsBar topping = new ToppingsBar();
 
-        Treat customerOrder = new Treat(cupSize, treatFlavor, topping.randomTopping());
+        Treat customerOrder = new Treat(cupSize, treatFlavor.toString(), topping.randomTopping());
         return customerOrder;
     }
     /* 

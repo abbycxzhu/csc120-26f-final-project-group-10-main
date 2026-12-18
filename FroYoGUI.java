@@ -1,21 +1,41 @@
 import javax.swing.*;
 import java.awt.*; 
 
-public class FroYoGUI {
-    public FroYoGUI(){ // constructor (where everything happens)
+public class FroYoGUI 
+{
+    private JPanel backgroundPanel;
+    private Image[] background;
+    private JButton four;
+    private JButton eight;
+    private JButton twelve;
+    private JButton sixteen;
+    private JButton vanilla;
+    private JButton chocolate;
+    private JButton strawberry;
+    private JButton blueberry;
+    private JButton peppermint;
+    private JButton cookies;
+    private JLabel flavorQ;
+    private Worker player;
+
+    public FroYoGUI()
+    { // constructor (where everything happens)
         FroYoShop shop = new FroYoShop(); // new froyoshop for accessing methods
-        Worker player = new Worker();
+        player = new Worker();
 
         JFrame window = new JFrame(); // making window
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // closes it when you X the window
 
-        Image[] background = {
+        background = new Image[]
+        {
             new ImageIcon("Opening Page.png").getImage()
-         }; // first background of window (intro page)
+        }; // first background of window (intro page)
         
-        JPanel backgroundPanel = new JPanel(){
+        backgroundPanel = new JPanel()
+        {
             @Override
-            protected void paintComponent(Graphics g){
+            protected void paintComponent(Graphics g)
+            {
                 super.paintComponent(g);
                 g.drawImage(background[0], 0, 0, 800, 800, this); 
                 // drawing background by painting
@@ -34,7 +54,8 @@ public class FroYoGUI {
         startButton.setFocusPainted(false);
 
         // Intro page transitions to instruction page
-        startButton.addActionListener(e -> {
+        startButton.addActionListener(e -> 
+        {
             System.out.println("Game starting...");
             
             background[0] = new ImageIcon("Instructions page.png").getImage(); // Instructions 
@@ -54,7 +75,8 @@ public class FroYoGUI {
 
             backgroundPanel.revalidate();
 
-            instructionButton.addActionListener(e2 -> { // check its working
+            instructionButton.addActionListener(e2 -> 
+            { // check its working
                 System.out.println("Welcome to your first day on the job at the fro-yo shop! \n" + //
                                 "Every day, customers will come in with orders. They might be angry, new, or regulars. (They'll let you known which they are.) \n" + //
                                 "They'll choose a cup size, an order flavor, and a topping. \n" + //
@@ -78,16 +100,17 @@ public class FroYoGUI {
             backgroundPanel.add(name);
             
             // label with customer order
-            JLabel order = new JLabel("<html>" + shop.customerOrder.toStringone() + "<br> " + shop.customerOrder.toStringtwo() + "<html>");
-            order.setBounds(60, 130, 200, 100);
+            JLabel order = new JLabel("<html> Order: " + shop.customerOrder.toStringone() + "<br> " + shop.customerOrder.toStringtwo() + "<html>");
+            order.setBounds(60, 200, 200, 100);
             order.setFont(new Font("Georgia", Font.BOLD, 20));
             order.setOpaque(true);
-            order.setBackground(Color.WHITE);
-            order.setForeground(new Color(203, 130, 143));
+            order.setBackground(new Color(203, 130, 143));
+            order.setForeground(Color.WHITE);
             backgroundPanel.add(order);
 
             // displayed for a certain amt of seconds based on customer type
-            Timer disappearTimer = new Timer(customer.gettimelimit(), e3 -> {
+            Timer disappearTimer = new Timer(customer.gettimelimit(), e3 -> 
+            {
                 order.setVisible(false);
             }); 
             JLabel start = new JLabel("<html> START <html>");
@@ -111,29 +134,58 @@ public class FroYoGUI {
             backgroundPanel.add(sizeButton);
             backgroundPanel.revalidate();
 
-            sizeButton.addActionListener(e4 -> {          
+        
+            sizeButton.addActionListener(e4 -> 
+            {
+            JLabel sizeQ = new JLabel("<html> How many ounces does the customer want? <html>");
+            sizeQ.setBounds(275, 50, 280, 100);
+            sizeQ.setFont(new Font("Georgia", Font.BOLD, 25));
+            sizeQ.setOpaque(false);
+            sizeQ.setBackground(null);
+            sizeQ.setForeground(Color.WHITE);
+            backgroundPanel.add(sizeQ);
+
             backgroundPanel.remove(name);  
             background[0] = new ImageIcon("Froyo Size.png").getImage(); 
             
             backgroundPanel.repaint();
             backgroundPanel.remove(sizeButton);
             backgroundPanel.remove(start);
-            
-            backgroundPanel.add(sizeButtonMaker("4", 207, 300));
-            backgroundPanel.add(sizeButtonMaker("8", 505, 300));
-            backgroundPanel.add(sizeButtonMaker("12", 207, 600));
-            backgroundPanel.add(sizeButtonMaker("16", 500, 600));
+            four = sizeButtonMaker(4, 207, 300);
+            eight = sizeButtonMaker(8, 505, 300);
+            twelve = sizeButtonMaker(12, 207, 600);
+            sixteen = sizeButtonMaker(16, 500, 600);
+
+            backgroundPanel.add(four);
+            backgroundPanel.add(eight);
+            backgroundPanel.add(twelve);
+            backgroundPanel.add(sixteen);
             backgroundPanel.revalidate();
-
-
-            player.chooseCup();});
-
+            four.addActionListener(e5 -> {
+            player.chooseCup(4); 
+            flavor();
+            backgroundPanel.remove(sizeQ);
+            });
+            eight.addActionListener(e6 -> {
+            player.chooseCup(8);
+            flavor();
+            backgroundPanel.remove(sizeQ);
+            });
+            twelve.addActionListener(e7 -> {
+            player.chooseCup(12); 
+            flavor();
+            backgroundPanel.remove(sizeQ);
+            });
+            sixteen.addActionListener(e8 -> {
+            player.chooseCup(16);
+            flavor();
+            backgroundPanel.remove(sizeQ);
+            });
             });
 
-            
         });
-
-
+            
+    });
 
         backgroundPanel.add(startButton); // add button
 
@@ -148,7 +200,124 @@ public class FroYoGUI {
         window.setVisible(true);
     }
 
-    private JButton sizeButtonMaker(String oz, int x, int y)
+    public void flavor()
+    {
+        backgroundPanel.remove(four);
+        backgroundPanel.remove(eight);
+        backgroundPanel.remove(twelve);
+        backgroundPanel.remove(sixteen);        
+        background[0] = new ImageIcon("Flavor.png").getImage(); 
+        backgroundPanel.revalidate();
+        backgroundPanel.repaint();
+
+        flavorQ = new JLabel("<html> Which flavor does the customer want? <html>");
+        flavorQ.setBounds(275, 50, 280, 100);
+        flavorQ.setFont(new Font("Georgia", Font.BOLD, 25));
+        flavorQ.setOpaque(false);
+        flavorQ.setBackground(null);
+        flavorQ.setForeground(Color.WHITE);
+        backgroundPanel.add(flavorQ);
+        
+        vanilla = new JButton("<html> Vanilla <html>");
+        vanilla.setFont(new Font("Georgia", Font.BOLD, 25));
+        vanilla.setForeground(Color.WHITE);
+        vanilla.setBounds(75, 200, 175, 40);
+        vanilla.setOpaque(true);
+        vanilla.setBorderPainted(false);
+        vanilla.setBackground(new Color(203, 130, 143));
+        backgroundPanel.add(vanilla);
+
+        chocolate = new JButton("<html> Chocolate <html>");
+        chocolate.setFont(new Font("Georgia", Font.BOLD, 25));
+        chocolate.setForeground(new Color(123, 63, 0));
+        chocolate.setBounds(75, 265, 175, 40);
+        chocolate.setOpaque(true);
+        chocolate.setBorderPainted(false);
+        chocolate.setBackground(new Color(203, 130, 143));
+        backgroundPanel.add(chocolate);
+
+
+        strawberry = new JButton("<html> Strawberry <html>");
+        strawberry.setFont(new Font("Georgia", Font.BOLD, 25));
+        strawberry.setForeground(Color.PINK);
+        strawberry.setBounds(75, 330, 175, 40);
+        strawberry.setOpaque(true);
+        strawberry.setBorderPainted(false);
+        strawberry.setBackground(new Color(203, 130, 143));
+        backgroundPanel.add(strawberry);
+
+        blueberry = new JButton("<html> Blueberry <html>");
+        blueberry.setFont(new Font("Georgia", Font.BOLD, 25));
+        blueberry.setForeground(Color.BLUE);
+        blueberry.setBounds(375, 200, 175, 40);
+        blueberry.setOpaque(true);
+        blueberry.setBorderPainted(false);
+        blueberry.setBackground(new Color(203, 130, 143));
+        backgroundPanel.add(blueberry);
+
+        peppermint = new JButton("<html> Peppermint Holiday Special <html>");
+        peppermint.setFont(new Font("Georgia", Font.BOLD, 25));
+        peppermint.setForeground(Color.RED);
+        peppermint.setBounds(375, 265, 410, 40);
+        peppermint.setOpaque(true);
+        peppermint.setBorderPainted(false);
+        peppermint.setBackground(new Color(203, 130, 143));
+        backgroundPanel.add(peppermint);
+
+        cookies = new JButton("<html> Cookies and Cream <html>");
+        cookies.setFont(new Font("Georgia", Font.BOLD, 25));
+        cookies.setForeground(Color.BLACK);
+        cookies.setBounds(375, 330, 300, 40);
+        cookies.setOpaque(true);
+        cookies.setBorderPainted(false);
+        cookies.setBackground(new Color(203, 130, 143));
+        backgroundPanel.add(cookies);
+        
+        backgroundPanel.revalidate();
+        backgroundPanel.repaint();
+
+        vanilla.addActionListener(e9 -> {
+        player.chooseFlavor("Vanilla");
+        toppings();
+        });
+        chocolate.addActionListener(e10 -> {
+        player.chooseFlavor("Chocolate");
+        toppings();
+        });
+        strawberry.addActionListener(e11 -> {
+        player.chooseFlavor("Strawberry");
+        toppings();
+        });
+        blueberry.addActionListener(e12 -> {
+        player.chooseFlavor("Blueberry");
+        toppings();
+        });
+        peppermint.addActionListener(e13 -> {
+        player.chooseFlavor("Peppermint Holiday Special");
+        toppings();
+        });
+        cookies.addActionListener(e14 -> {
+        player.chooseFlavor("Cookies and Cream");
+        toppings();
+        });
+    }
+
+    public void toppings()
+    {
+        System.out.println("toppings yay!!");
+        backgroundPanel.remove(vanilla);
+        backgroundPanel.remove(chocolate);
+        backgroundPanel.remove(strawberry);
+        backgroundPanel.remove(blueberry);
+        backgroundPanel.remove(peppermint);
+        backgroundPanel.remove(cookies);
+
+        
+        backgroundPanel.revalidate();
+        backgroundPanel.repaint();
+    }
+
+    private JButton sizeButtonMaker(int oz, int x, int y)
     {
         JButton b = new JButton("<html>"+ oz + "<html>");
         b.setFont(new Font("Georgia", Font.BOLD, 25));
@@ -189,8 +358,8 @@ public class FroYoGUI {
     }
     
 */
-public static void main(String[] args) {
+    public static void main(String[] args) 
+    {   
         SwingUtilities.invokeLater(() -> new FroYoGUI());
-
     }
 }

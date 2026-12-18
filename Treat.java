@@ -2,9 +2,9 @@ public class Treat
 {
     Cup cup;
     String toppings;
-    Flavor flavor;
+    String flavor;
 
-    public Treat(Cup c, Flavor f, String t){
+    public Treat(Cup c, String f, String t){
         cup = c; 
         flavor = f; 
         toppings = t; 
@@ -14,8 +14,8 @@ public class Treat
         Cup c = new Cup();
         cup = c; 
         toppings = ""; 
-        Flavor f = new Flavor();
-        flavor = f; 
+        //String f = new Flavor();
+        flavor = ""; 
     }
 
     public String getCup()
@@ -23,7 +23,8 @@ public class Treat
         return cup.toString();
     }
 
-    public void setCup(int i){
+    public void setCup(int i)
+    {
         Cup newCup = new Cup(i);
         cup = newCup;
     }
@@ -38,6 +39,12 @@ public class Treat
         return flavor.toString();
     }
 
+    public void setFlavor(String f) 
+    {
+    flavor = f;
+    }
+
+
     public String toStringone(){ // used in GUI; needed for it to display 2 lines
         return this.getCup() + "  " + this. getFlavor (); 
     }
@@ -49,10 +56,9 @@ public class Treat
     public static void main(String[] args) 
     {
         Cup x = new Cup(4);
-        Flavor y = new Flavor("Vanilla");
         ToppingsBar z = new ToppingsBar();
-        Treat abc = new Treat(x, y, z.randomTopping());
-        System.out.println(abc.getFlavor());
-        System.out.println(abc.toString());
+        //Treat abc = new Treat(x, y, z.randomTopping());
+      //  System.out.println(abc.getFlavor());
+     //   System.out.println(abc.toString());
     }
 }

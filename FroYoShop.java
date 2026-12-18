@@ -2,7 +2,8 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-public class FroYoShop{
+public class FroYoShop
+{
     
     int day; 
     Customer currentCustomer;
@@ -45,11 +46,13 @@ public class FroYoShop{
         }
     }
 
-    public Customer getCustomer(){
+    public Customer getCustomer()
+    {
         return currentCustomer;
     }
 
-    public String getpng(){
+    public String getpng()
+    {
         return currentCustomer.png;
     }
 }

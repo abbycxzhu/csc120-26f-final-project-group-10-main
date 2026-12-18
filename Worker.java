@@ -6,7 +6,7 @@ public class Worker {
     public String name; // not used
     public int salary; // not used
     public int strikes; // not used
-    public Treat madeOrder;
+    public Treat madeOrder = new Treat();
 
     Scanner myObj = new Scanner(System.in);
 
@@ -14,31 +14,29 @@ public class Worker {
         //I think we should differentiate between order method and the script of the game
         
         madeOrder = new Treat();
-        this.chooseCup();
-        this.chooseFlavor();
+        //this.chooseCup();
+        //this.chooseFlavor();
         this.chooseTopping();
     }
 
     public void restartOrder(){
         //maybe can implement so if at any point player types restart it goes to this method?
         madeOrder = new Treat();
-        this.chooseCup();
-        this.chooseFlavor();
+        //this.chooseCup();
+        //this.chooseFlavor();
         this.chooseTopping();
     }
 
-    public void chooseCup()
+    public void chooseCup(int size)
     {
-        //System.out.println("How many ounces would the customer like?");
-        //int size = myObj.nextInt();
-        //myObj.nextLine();
-        //madeOrder.setCup(size);
+        madeOrder.setCup(size);
     }
 
-    public void chooseFlavor(){
-        System.out.println("What flavor would the customer like?");
-        String flavor = myObj.nextLine();
-        madeOrder.flavor = new Flavor(flavor);
+    public void chooseFlavor(String flavor)
+    {
+        //System.out.println("What flavor would the customer like?");
+        //String flavor = myObj.nextLine();
+        madeOrder.setFlavor(flavor);
     }
 
     public void chooseTopping(){
@@ -65,11 +63,12 @@ public class Worker {
     }
 
 
-    public static void main(String[] args){
+    public static void main(String[] args)
+    {
         Worker sophie = new Worker(); 
         sophie.takeOrder(); 
-        sophie.chooseCup();
-        sophie.chooseFlavor();
+        sophie.chooseCup(4);
+        //sophie.chooseFlavor();
         sophie.chooseTopping();
         //sophie.deliverOrder();
     }
