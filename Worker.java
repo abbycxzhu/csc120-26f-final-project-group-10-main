@@ -1,4 +1,6 @@
 import java.util.Scanner;
+import javax.swing.*;
+import java.awt.*; 
 
 public class Worker {
     public String name; // not used
@@ -25,11 +27,12 @@ public class Worker {
         this.chooseTopping();
     }
 
-    public void chooseCup(){
-        System.out.println("How many ounces would the customer like?");
-        int size = myObj.nextInt();
-        myObj.nextLine();
-        madeOrder.setCup(size);
+    public void chooseCup()
+    {
+        //System.out.println("How many ounces would the customer like?");
+        //int size = myObj.nextInt();
+        //myObj.nextLine();
+        //madeOrder.setCup(size);
     }
 
     public void chooseFlavor(){
@@ -61,7 +64,7 @@ public class Worker {
         
     }
 
-    /* 
+
     public static void main(String[] args){
         Worker sophie = new Worker(); 
         sophie.takeOrder(); 
@@ -70,5 +73,4 @@ public class Worker {
         sophie.chooseTopping();
         //sophie.deliverOrder();
     }
-        */
 }

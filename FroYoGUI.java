@@ -4,7 +4,8 @@ import java.awt.*;
 public class FroYoGUI {
     public FroYoGUI(){ // constructor (where everything happens)
         FroYoShop shop = new FroYoShop(); // new froyoshop for accessing methods
-        
+        Worker player = new Worker();
+
         JFrame window = new JFrame(); // making window
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // closes it when you X the window
 
@@ -18,9 +19,7 @@ public class FroYoGUI {
                 super.paintComponent(g);
                 g.drawImage(background[0], 0, 0, 800, 800, this); 
                 // drawing background by painting
-            }
-
-            
+            }     
         };
        
         backgroundPanel.setLayout(null); 
@@ -60,8 +59,6 @@ public class FroYoGUI {
                                 "Every day, customers will come in with orders. They might be angry, new, or regulars. (They'll let you known which they are.) \n" + //
                                 "They'll choose a cup size, an order flavor, and a topping. \n" + //
                                 "Depending on the type of customer, their order will disappear after some number of seconds, so make sure to remember it!");
-
-        
             
             Customer customer = shop.getCustomer(); // we need info abt customer for everything that happens below
             String png = shop.getpng(); // figure out which image we need
@@ -86,15 +83,50 @@ public class FroYoGUI {
             order.setFont(new Font("Georgia", Font.BOLD, 20));
             order.setOpaque(true);
             order.setBackground(Color.WHITE);
-            order.setForeground(Color.RED);
+            order.setForeground(new Color(203, 130, 143));
             backgroundPanel.add(order);
 
             // displayed for a certain amt of seconds based on customer type
             Timer disappearTimer = new Timer(customer.gettimelimit(), e3 -> {
                 order.setVisible(false);
             }); 
+            JLabel start = new JLabel("<html> START <html>");
+            start.setBounds(650, 650, 280, 100);
+            start.setFont(new Font("Georgia", Font.BOLD, 25));
+            start.setOpaque(false);
+            start.setBackground(null);
+            start.setForeground(Color.WHITE);
+            backgroundPanel.add(start);
 
             disappearTimer.start(); 
+
+            JButton sizeButton = new JButton();
+            sizeButton.setBounds(614, 629, 165, 143);
+            sizeButton.setOpaque(true);
+            sizeButton.setContentAreaFilled(true);
+            sizeButton.setBorderPainted(false);
+            sizeButton.setFocusPainted(true);
+            sizeButton.setBackground(new Color(203, 130, 143));
+
+            backgroundPanel.add(sizeButton);
+            backgroundPanel.revalidate();
+
+            sizeButton.addActionListener(e4 -> {          
+            backgroundPanel.remove(name);  
+            background[0] = new ImageIcon("Froyo Size.png").getImage(); 
+            
+            backgroundPanel.repaint();
+            backgroundPanel.remove(sizeButton);
+            backgroundPanel.remove(start);
+            
+            backgroundPanel.add(sizeButtonMaker("4", 207, 300));
+            backgroundPanel.add(sizeButtonMaker("8", 505, 300));
+            backgroundPanel.add(sizeButtonMaker("12", 207, 600));
+            backgroundPanel.add(sizeButtonMaker("16", 500, 600));
+            backgroundPanel.revalidate();
+
+
+            player.chooseCup();});
 
             });
 
@@ -116,6 +148,18 @@ public class FroYoGUI {
         window.setVisible(true);
     }
 
+    private JButton sizeButtonMaker(String oz, int x, int y)
+    {
+        JButton b = new JButton("<html>"+ oz + "<html>");
+        b.setFont(new Font("Georgia", Font.BOLD, 25));
+        b.setForeground(Color.WHITE);
+        b.setBounds(x, y, 70, 70);
+        b.setOpaque(true);
+        b.setBorderPainted(false);
+        b.setBackground(new Color(203, 130, 143));
+        return b;
+
+    }
 /*
         GamePanel gamePanel = new GamePanel (); 
         window.add(gamePanel);
