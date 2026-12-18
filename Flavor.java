@@ -29,7 +29,7 @@ public class Flavor // leave alone; all set
       
     public String toString()
     {
-        return flavorf + " Flavor";
+        return flavorf;
     }
 
     public static void main (String[]args){

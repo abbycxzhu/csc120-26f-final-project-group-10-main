@@ -7,6 +7,7 @@ public class Worker {
     public int salary; // not used
     public int strikes; // not used
     public Treat madeOrder = new Treat();
+    public int money = 0;
 
     Scanner myObj = new Scanner(System.in);
 
@@ -16,7 +17,7 @@ public class Worker {
         madeOrder = new Treat();
         //this.chooseCup();
         //this.chooseFlavor();
-        this.chooseTopping();
+        //this.chooseTopping();
     }
 
     public void restartOrder(){
@@ -24,7 +25,7 @@ public class Worker {
         madeOrder = new Treat();
         //this.chooseCup();
         //this.chooseFlavor();
-        this.chooseTopping();
+        //this.chooseTopping();
     }
 
     public void chooseCup(int size)
@@ -39,21 +40,28 @@ public class Worker {
         madeOrder.setFlavor(flavor);
     }
 
-    public void chooseTopping(){
-        System.out.println("What topping would the customer like?");
-        String topping = myObj.nextLine(); 
-        ToppingsBar bar = new ToppingsBar();
-        madeOrder.toppings = bar.getTopping(topping);
+    public void chooseTopping(String topping)
+    {
+        madeOrder.setToppings(topping);
     }
 
-    public void deliverOrder(Treat customerOrder){
-        if (customerOrder.toString().equals(madeOrder.toString())) {
-            System.out.println("They love it!"); 
+    public boolean deliverOrder(Treat customerOrder)
+    {
+        //System.out.println("EXPECTED: [" + customerOrder.getCup() + customerOrder.getFlavor() + customerOrder.getToppings() + "]");
+        //System.out.println("MADE:     [" + madeOrder.getCup() + madeOrder.getFlavor() + madeOrder.getToppings() + "]");
+        if (customerOrder.getCup().equals(madeOrder.getCup()) &&
+            customerOrder.getFlavor().equals(madeOrder.getFlavor()) &&
+            customerOrder.getToppings().equals(madeOrder.getToppings()))
+        {
+            System.out.println("You made 5 dollars! Now you have " + money + " dollars!");
+            return true;
         }
-        else {
+        else 
+        {
             System.out.println("You made the order wrong. You got a strike.");
             strikes += 1; 
-            // customer.comingbackmod -= 1; 
+            // customer.comingbackmod -= 1;
+            return false;
         }
     }
         
@@ -69,7 +77,7 @@ public class Worker {
         sophie.takeOrder(); 
         sophie.chooseCup(4);
         //sophie.chooseFlavor();
-        sophie.chooseTopping();
+        //sophie.chooseTopping();
         //sophie.deliverOrder();
     }
 }

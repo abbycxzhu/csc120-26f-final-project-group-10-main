@@ -34,6 +34,11 @@ public class Treat
         return toppings;
     }
 
+    public void setToppings(String t)
+    {
+        toppings = t;
+    }
+
     public String getFlavor()
     {
         return flavor.toString();

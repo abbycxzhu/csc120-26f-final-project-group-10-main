@@ -20,7 +20,7 @@ public class FroYoShop
 
     public static void main(String[] args){
         FroYoShop shop = new FroYoShop(); 
-        System.out.println(shop.currentCustomer.getname());
+        System.out.println(shop.currentCustomer.getName());
         System.out.println(shop.currentCustomer.comingbackmod);
         System.out.println(shop.customerOrder); 
 

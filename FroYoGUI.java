@@ -16,12 +16,42 @@ public class FroYoGUI
     private JButton peppermint;
     private JButton cookies;
     private JLabel flavorQ;
+    private JLabel toppingsQ;
     private Worker player;
+    private JButton strawberries;
+    private JButton mango;
+    private JButton raspberries;
+    private JButton blueberries;
+    private JButton sprinkles;
+    private JButton chocolateChips;
+    private JButton mochi;
+    private JButton shreddedCoconut;
+    private JButton walnuts;
+    private JButton MnMs;
+    private JButton jungleSauce;
+    private JButton caramelDrizzle;
+    private JButton peanutButterDrizzle;
+    private JButton oreos;
+    private JLabel orderUp;
+    private FroYoShop shop;
+    private JLabel playerOrder;
+    private Customer customer;
+    private JLabel money;
+    private JButton instructionButton;
+    private JLabel success;
 
     public FroYoGUI()
     { // constructor (where everything happens)
-        FroYoShop shop = new FroYoShop(); // new froyoshop for accessing methods
+        shop = new FroYoShop(); // new froyoshop for accessing methods
         player = new Worker();
+
+        money = new JLabel("<html> $: " + player.money + " <html>", SwingConstants.CENTER);
+        money.setBounds(700, 20, 60, 40);
+        money.setFont(new Font("Georgia", Font.BOLD, 20));
+        money.setOpaque(true);
+        money.setBackground(new Color(203, 130, 143));
+        money.setForeground(Color.WHITE);
+
 
         JFrame window = new JFrame(); // making window
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // closes it when you X the window
@@ -57,6 +87,10 @@ public class FroYoGUI
         startButton.addActionListener(e -> 
         {
             System.out.println("Game starting...");
+            System.out.println("Welcome to your first day on the job at the fro-yo shop! \n" + //
+                                "Every day, customers will come in with orders. They might be angry, new, or regulars. (They'll let you known which they are.) \n" + //
+                                "They'll choose a cup size, an order flavor, and a topping. \n" + //
+                                "Depending on the type of customer, their order will disappear after some number of seconds, so make sure to remember it!");
             
             background[0] = new ImageIcon("Instructions page.png").getImage(); // Instructions 
             
@@ -64,34 +98,35 @@ public class FroYoGUI
 
             backgroundPanel.remove(startButton); // removed start button
 
-            JButton instructionButton = new JButton(); // added next button on instructions page
+            instructionButton = new JButton("<html> NEXT <html>"); // added next button on instructions page
+            instructionButton.setFont(new Font("Georgia", Font.BOLD, 25));
             instructionButton.setBounds(614, 629, 165, 143);
-            instructionButton.setOpaque(false);
-            instructionButton.setContentAreaFilled(false);
+            instructionButton.setOpaque(true);
             instructionButton.setBorderPainted(false);
-            instructionButton.setFocusPainted(false);
+            instructionButton.setForeground(Color.WHITE);
+            instructionButton.setBackground(new Color(203, 130, 143));
 
             backgroundPanel.add(instructionButton);
 
             backgroundPanel.revalidate();
 
+            //instruction();
+
             instructionButton.addActionListener(e2 -> 
             { // check its working
-                System.out.println("Welcome to your first day on the job at the fro-yo shop! \n" + //
-                                "Every day, customers will come in with orders. They might be angry, new, or regulars. (They'll let you known which they are.) \n" + //
-                                "They'll choose a cup size, an order flavor, and a topping. \n" + //
-                                "Depending on the type of customer, their order will disappear after some number of seconds, so make sure to remember it!");
-            
-            Customer customer = shop.getCustomer(); // we need info abt customer for everything that happens below
+            customer = shop.getCustomer(); // we need info abt customer for everything that happens below
             String png = shop.getpng(); // figure out which image we need
             background[0] = new ImageIcon(png).getImage(); // set background to new customer
-            
+            backgroundPanel.add(money);
+
             backgroundPanel.repaint();
 
             backgroundPanel.remove(instructionButton); // remove instruction button bc were on new page
+            //backgroundPanel.remove(playerOrder);
+            //backgroundPanel.remove(orderUp);
 
             // label with name and chance of returning of customer
-            JLabel name = new JLabel("<html> Name: " + customer.getname() + "<br> Chance of Return: " + customer.getcomingbackmod() + "%<html>");
+            JLabel name = new JLabel("<html> Name: " + customer.getName() + "<br> Chance of Return: " + customer.getcomingbackmod() + "%<html>");
             name.setBounds(40, 50, 280, 100);
             name.setFont(new Font("Georgia", Font.BOLD, 20));
             name.setOpaque(false);
@@ -101,7 +136,7 @@ public class FroYoGUI
             
             // label with customer order
             JLabel order = new JLabel("<html> Order: " + shop.customerOrder.toStringone() + "<br> " + shop.customerOrder.toStringtwo() + "<html>");
-            order.setBounds(60, 200, 200, 100);
+            order.setBounds(60, 200, 400, 100);
             order.setFont(new Font("Georgia", Font.BOLD, 20));
             order.setOpaque(true);
             order.setBackground(new Color(203, 130, 143));
@@ -135,7 +170,7 @@ public class FroYoGUI
             backgroundPanel.revalidate();
 
         
-            sizeButton.addActionListener(e4 -> 
+            sizeButton.addActionListener(e4 -> //asks player to choose size
             {
             JLabel sizeQ = new JLabel("<html> How many ounces does the customer want? <html>");
             sizeQ.setBounds(275, 50, 280, 100);
@@ -145,7 +180,8 @@ public class FroYoGUI
             sizeQ.setForeground(Color.WHITE);
             backgroundPanel.add(sizeQ);
 
-            backgroundPanel.remove(name);  
+            backgroundPanel.remove(name);
+            backgroundPanel.remove(order);  
             background[0] = new ImageIcon("Froyo Size.png").getImage(); 
             
             backgroundPanel.repaint();
@@ -200,7 +236,7 @@ public class FroYoGUI
         window.setVisible(true);
     }
 
-    public void flavor()
+    public void flavor() //asks player to choose flavor
     {
         backgroundPanel.remove(four);
         backgroundPanel.remove(eight);
@@ -302,21 +338,203 @@ public class FroYoGUI
         });
     }
 
-    public void toppings()
+    public void toppings() //asks player to choose topping
     {
-        System.out.println("toppings yay!!");
         backgroundPanel.remove(vanilla);
         backgroundPanel.remove(chocolate);
         backgroundPanel.remove(strawberry);
         backgroundPanel.remove(blueberry);
         backgroundPanel.remove(peppermint);
         backgroundPanel.remove(cookies);
+        backgroundPanel.remove(flavorQ);
+        
+        toppingsQ = new JLabel("<html> Which topping does the customer want? <html>");
+        toppingsQ.setBounds(275, 50, 280, 100);
+        toppingsQ.setFont(new Font("Georgia", Font.BOLD, 25));
+        toppingsQ.setOpaque(false);
+        toppingsQ.setBackground(null);
+        toppingsQ.setForeground(Color.WHITE);
+        backgroundPanel.add(toppingsQ);
 
+        strawberries = toppingsButtonMaker("Strawberries", 60, 200);
+        mango = toppingsButtonMaker("Mango", 60, 265);
+        raspberries = toppingsButtonMaker("Raspberries", 60, 330);
+        blueberries = toppingsButtonMaker("Blueberries", 60, 395);
+        sprinkles = toppingsButtonMaker("Sprinkles", 60, 460);
+        chocolateChips = toppingsButtonMaker("Chocolate Chips", 60, 525);
+        mochi = toppingsButtonMaker("Mochi", 60, 590);
+        shreddedCoconut = toppingsButtonMaker("Shredded Coconut", 415, 590);
+        walnuts = toppingsButtonMaker("Walnuts", 415, 525);
+        MnMs = toppingsButtonMaker("M&Ms", 415, 200);
+        jungleSauce = toppingsButtonMaker("Jungle Sauce", 415, 265);
+        caramelDrizzle = toppingsButtonMaker("Caramel Sauce", 415, 330);
+        peanutButterDrizzle = toppingsButtonMaker("Peanut Butter Drizzle", 415, 395);
+        oreos = toppingsButtonMaker("Oreos", 415, 460);
+
+        backgroundPanel.add(strawberries);
+        backgroundPanel.add(mango);
+        backgroundPanel.add(raspberries);
+        backgroundPanel.add(blueberries);
+        backgroundPanel.add(sprinkles);
+        backgroundPanel.add(chocolateChips);
+        backgroundPanel.add(mochi);
+        backgroundPanel.add(shreddedCoconut);
+        backgroundPanel.add(walnuts);
+        backgroundPanel.add(MnMs);
+        backgroundPanel.add(jungleSauce);
+        backgroundPanel.add(caramelDrizzle);
+        backgroundPanel.add(peanutButterDrizzle);
+        backgroundPanel.add(oreos);
+
+        backgroundPanel.revalidate();
+        backgroundPanel.repaint();
+
+        strawberries.addActionListener(e15 -> {
+        player.chooseTopping("Strawberries");
+        check();
+        });
+        mango.addActionListener(e16 -> {
+        player.chooseTopping("Mango");
+        check();
+        });
+        raspberries.addActionListener(e17 -> {
+        player.chooseTopping("Raspberries");
+        check();
+        });
+        blueberries.addActionListener(e18 -> {
+        player.chooseTopping("Blueberries");
+        check();
+        });
+        sprinkles.addActionListener(e19 -> {
+        player.chooseTopping("Sprinkles");
+        check();
+        });
+        chocolateChips.addActionListener(e20 -> {
+        player.chooseTopping("Chocolate Chips");
+        check();
+        });
+        mochi.addActionListener(e21 -> {
+        player.chooseTopping("Mochi");
+        check();
+        });
+        shreddedCoconut.addActionListener(e22 -> {
+        player.chooseTopping("Shredded Coconut");
+        check();
+        });
+        walnuts.addActionListener(e23 -> {
+        player.chooseTopping("Walnuts");
+        check();
+        });
+        MnMs.addActionListener(e24 -> {
+        player.chooseTopping("M&Ms");
+        check();
+        });
+        jungleSauce.addActionListener(e25 -> {
+        player.chooseTopping("Jungle Sauce");
+        check();
+        });
+        caramelDrizzle.addActionListener(e26 -> {
+        player.chooseTopping("Caramel Drizzle");
+        check();
+        });
+        peanutButterDrizzle.addActionListener(e27 -> {
+        player.chooseTopping("Peanut Butter Drizzle");
+        check();
+        });
+        oreos.addActionListener(e28 -> {
+        player.chooseTopping("Oreos");
+        check();
+        });
+    }
+
+    public void check() //checks if what player made matches the order
+    {
+        backgroundPanel.remove(strawberries);
+        backgroundPanel.remove(mango);
+        backgroundPanel.remove(raspberries);
+        backgroundPanel.remove(blueberries);
+        backgroundPanel.remove(sprinkles);
+        backgroundPanel.remove(chocolateChips);
+        backgroundPanel.remove(mochi);
+        backgroundPanel.remove(shreddedCoconut);
+        backgroundPanel.remove(walnuts);
+        backgroundPanel.remove(MnMs);
+        backgroundPanel.remove(jungleSauce);
+        backgroundPanel.remove(caramelDrizzle);
+        backgroundPanel.remove(peanutButterDrizzle);
+        backgroundPanel.remove(oreos);
+        backgroundPanel.remove(toppingsQ);
+
+        backgroundPanel.revalidate();
+        backgroundPanel.repaint();
+
+        orderUp = new JLabel("<html> Order up! <html>");
+        orderUp.setBounds(315, 40, 250, 100);
+        orderUp.setFont(new Font("Georgia", Font.BOLD, 35));
+        orderUp.setOpaque(false);
+        orderUp.setBackground(null);
+        orderUp.setForeground(Color.WHITE);
+        backgroundPanel.add(orderUp);
+
+        playerOrder = new JLabel("<html> What you made: <br> - " + player.madeOrder.getCup() + "<br>- " + 
+                                player.madeOrder.getFlavor() + "<br>- " + player.madeOrder.getToppings() + 
+                                "<html>", SwingConstants.CENTER);
+        playerOrder.setBounds(60, 200, 300, 200);
+        playerOrder.setFont(new Font("Georgia", Font.BOLD, 20));
+        playerOrder.setOpaque(true);
+        playerOrder.setBackground(new Color(203, 130, 143));
+        playerOrder.setForeground(Color.WHITE);
+        backgroundPanel.add(playerOrder);
+
+        playerOrder = new JLabel("<html> What " + customer.getName() + " ordered: <br> - " + 
+                                 shop.customerOrder.getCup() + "<br>- " + shop.customerOrder.getFlavor() + 
+                                 "<br>- " + shop.customerOrder.getToppings() + 
+                                 "<html>", SwingConstants.CENTER);
+        playerOrder.setBounds(425, 200, 300, 200);
+        playerOrder.setFont(new Font("Georgia", Font.BOLD, 20));
+        playerOrder.setOpaque(true);
+        playerOrder.setBackground(new Color(203, 130, 143));
+        playerOrder.setForeground(Color.WHITE);
+        backgroundPanel.add(playerOrder);
+
+        player.deliverOrder(shop.customerOrder);
+        money.setText("<html> $: " + player.money + " <html>");
+        if(player.deliverOrder(shop.customerOrder))
+        {
+            player.money += 5;
+            success = new JLabel("<html> You made 5 dollars! Now you have " + player.money + " dollars! <html>", SwingConstants.CENTER);
+            success.setBounds(145, 450, 550, 100);
+            success.setFont(new Font("Georgia", Font.BOLD, 20));
+            success.setOpaque(true);
+            success.setBackground(new Color(203, 130, 143));
+            success.setForeground(Color.WHITE);
+            backgroundPanel.add(success);
+        }
+
+        /*JButton instructionButton = new JButton("<html> NEXT <html>");
+        instructionButton.setBounds(614, 629, 165, 143);
+        instructionButton.setOpaque(true);
+        instructionButton.setBorderPainted(true);
+        instructionButton.setBackground(new Color(203, 130, 143));*/
+        backgroundPanel.add(instructionButton);
         
         backgroundPanel.revalidate();
         backgroundPanel.repaint();
+
     }
 
+    private JButton toppingsButtonMaker(String topping, int x, int y)
+    {
+        JButton t = new JButton("<html>"+ topping + "<html>");
+        t.setFont(new Font("Georgia", Font.BOLD, 25));
+        t.setForeground(Color.WHITE);
+        t.setBounds(x, y, 325, 40);
+        t.setOpaque(true);
+        t.setBorderPainted(false);
+        t.setBackground(new Color(203, 130, 143));
+        return t;
+
+    }
     private JButton sizeButtonMaker(int oz, int x, int y)
     {
         JButton b = new JButton("<html>"+ oz + "<html>");

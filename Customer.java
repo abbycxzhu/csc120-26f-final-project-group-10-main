@@ -25,7 +25,7 @@ public class Customer {
         }
     }
 
-    public String getname(){ // picks a random name
+    public String getName(){ // picks a random name
         Random rand = new Random();
         int randomindex = rand.nextInt(testcustomernames.size());
         name = testcustomernames.get(randomindex);
